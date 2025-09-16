@@ -12,7 +12,7 @@ try {
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             codigo TEXT UNIQUE,
             status TEXT DEFAULT 'livre' CHECK(status IN ('livre','usado')),
-            tipo TEXT DEFAULT 'colaborador' CHECK(tipo IN ('colaborador', 'paciente'))
+            tipo TEXT DEFAULT 'colaborador' CHECK(tipo IN ('colaborador', 'paciente', 'visitante'))
         );
 
         CREATE TABLE IF NOT EXISTS registros (
@@ -27,7 +27,7 @@ try {
 
     // Tenta adicionar coluna tipo caso não exista (em caso de banco antigo)
     try {
-        $db->exec("ALTER TABLE vouchers ADD COLUMN tipo TEXT DEFAULT 'colaborador' CHECK(tipo IN ('colaborador', 'paciente'))");
+        $db->exec("ALTER TABLE vouchers ADD COLUMN tipo TEXT DEFAULT 'colaborador' CHECK(tipo IN ('colaborador', 'paciente', 'visitante'))");
     } catch (PDOException $e) {
         // Coluna já existe, ignora
     }

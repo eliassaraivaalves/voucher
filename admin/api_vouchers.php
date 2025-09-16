@@ -3,7 +3,7 @@ $db = new PDO('sqlite:../database.sqlite');
 $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 $tipo = $_GET['tipo'] ?? 'colaborador';
-if (!in_array($tipo, ['colaborador', 'paciente'])) {
+if (!in_array($tipo, ['colaborador', 'paciente', 'visitante'])) {
     $tipo = 'colaborador';
 }
 
@@ -21,3 +21,4 @@ $vouchers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 header('Content-Type: application/json');
 echo json_encode($vouchers);
+?>
